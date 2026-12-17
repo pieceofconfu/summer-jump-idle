@@ -1,103 +1,98 @@
-# Yaz Tırmanışı — Şehirler Turu
+# Summer Jump Idle — City Tour
 
-Python + Pygame ile yazılmış, **yaz temalı** 2D dikey tırmanma oyunu. Oyuncu
-otomatik zıplayarak güneşli taş çıkıntılarda yukarı tırmanır; her 25 basamakta
-şehir/bölge değişir. Art arda atlamalar combo (streak) çarpanı, toz patlamaları
-ve şok halkaları üretir.
+A **summer-themed** 2D vertical climbing arcade game written in **Python + Pygame**. The player automatically bounces upward across sunlit stone ledges while the city skyline transitions every 25 steps. Rapid consecutive climbs build combo multipliers, dust bursts, and shockwave rings.
 
-## Gereksinimler
+---
+
+## Requirements
 
 - Python 3.10+
-- `pygame` veya `pygame-ce`
+- `pygame` or `pygame-ce`
 
 ```powershell
 pip install pygame-ce
-# ya da: pip install pygame
+# or: pip install pygame
 ```
 
-## Çalıştırma
+---
+
+## Running
 
 ```powershell
-cd D:\Projects\yaz-tirmanma
 python main.py
 ```
 
-Başsız (penceresiz) hızlı doğrulama:
+Headless quick smoke-test verification (no window required):
 
 ```powershell
 python main.py --smoke
 ```
 
-## Kontroller
+---
 
-| Tuş | İşlev |
-| --- | --- |
-| `A` / `D` veya `←` / `→` | Sağa-sola yönlendirme |
-| — | Zıplama otomatik (platforma değince) |
-| `P` | Duraklat / devam et |
-| `M` | Sesi aç / kapat |
-| `R` | Oyun bittiğinde yeniden başlat |
-| `ESC` | Çıktı |
+## Controls
 
-## Bölgeler (her 25 basamakta döngüsel)
+| Key | Action |
+| :--- | :--- |
+| `A` / `D` or `←` / `→` | Steer left / right |
+| — | Auto-jump on platform contact |
+| `P` | Pause / resume |
+| `M` | Mute / unmute audio |
+| `R` | Restart after game over |
+| `ESC` | Quit |
 
-1. **Los Angeles** — Gün Batımı Sahili (palmiye silüetleri, sıcak turuncu tonlar)
-2. **San Francisco** — Altın Kapı (asma köprü, altın saat ışığı)
-3. **Las Vegas** — Neon Şeridi (piramit, kuleler, dönme dolap, alacakaranlık)
-4. **New York** — Işıklı Gökdelenler (Empire State silüeti, puslu mavi gökyüzü)
-5. **Chicago** — Göl Kıyısı (Willis Kulesi, göl dalgaları)
+---
 
-Döngü 25 → 50 → 75 … basamaklarda tekrar başa döner.
+## Cities & Regions (Cycles Every 25 Steps)
 
-## Oynanış ve puanlama
+1. **Los Angeles** — Sunset Beach (palm silhouettes, warm orange skies)
+2. **San Francisco** — Golden Gate (suspension bridge, golden-hour light)
+3. **Las Vegas** — Neon Strip (pyramid, towers, Ferris wheel, twilight)
+4. **New York** — Illuminated Skyline (Empire State silhouette, hazy blue sky)
+5. **Chicago** — Lakefront (Willis Tower, lake ripples)
 
-- Her yeni (daha yüksek) platforma iniş **10 × combo** puan verir.
-- İnişler arası süre `1.45 sn` içindeyse combo artar: `x2 COMBO`, `x3 COMBO`…
-  (üst sınır x10). Combo kırılınca baştan başlar.
-- **Combo kilometre taşları:** `x5` ve `x10` anlarında büyük geri bildirim,
-  parlama ve ekstra sarsıntı tetiklenir.
-- **Güneş madalyonları:** platformların üzerinde süzülen toplanabilirler,
-  `50 × combo` puan verir ve HUD'da yıldız sayısı artar.
-- **Trambolin platformlar:** turuncu yaylı çıkıntılar normalden çok daha
-  yükseğe fırlatır (`BOING!`).
-- **Bölge bonusu:** her yeni şehre geçişte `+120` puan.
-- **Artan zorluk:** basamak ilerledikçe platform aralıkları açılır,
-  platformlar daralır.
-- Combo büyüdükçe toz patlaması, şok halkası, oyuncu izi ve ekran
-  sarsıntısı güçlenir.
-- Kırılgan taş çıkıntılar ilk zıplamadan ~0.22 sn sonra düşer.
-- Hareketli çıkıntılar sağa-sola süzülür.
-- Düşerseniz oyun biter; en iyi skor ve rekor basamak `highscore.json`
-  dosyasında tutulur.
+The tour loops continuously at steps `25 → 50 → 75 …`.
 
-## Görsel ve ses teması
+---
 
-- Sıcak yaz gökyüzü geçişleri, parlayan güneş ve yumuşak bulutlar
-- Oyuncu: tişört, şort, kırmızı şapka ve güneş gözlüğü
-- Platformlar: güneşte ısınmış taş/catı çıkıntıları (buz yok)
-- Havada süzülen polen/toz zerreleri ve martılar (kar yerine yaz meltemi)
-- Bölgeye göre değişen şehir silüetleri ve parallax katmanı
-- Prosedürel ses efektleri (zıplama, combo, yıldız, trambolin, bölge,
-  oyun sonu) — harici ses dosyası gerekmez
+## Gameplay & Scoring
 
-## Dosya yapısı
+- Landing on each new higher platform awards **`10 × combo`** points.
+- Landings within `1.45 s` increment the streak multiplier (`x2 COMBO`, `x3 COMBO` … capped at `x10`); missing the window resets the combo.
+- **Combo Milestones:** Reaching `x5` and `x10` triggers amplified visual flashes and screen shake.
+- **Sun Medallions:** Collectible tokens hovering above ledges award **`50 × combo`** points and increment the HUD star counter.
+- **Trampoline Platforms:** Orange spring ledges launch the player far higher (`BOING!`).
+- **Region Bonus:** Entering a new city awards `+120` bonus points.
+- **Progressive Difficulty:** Platform gaps widen and ledge widths narrow as height increases.
+- **Dynamic Platform Types:** Fragile stone ledges crumble ~`0.22 s` after the first bounce; moving ledges glide horizontally.
+- **Persistence:** Best score and highest step record are saved locally in `highscore.json`.
 
-```
-yaz-tirmanma/
-├── main.py        # oyun döngüsü, kamera, HUD, bölge/combo mantığı, giriş noktası
-├── regions.py     # 5 şehir paleti + prosedürel parallax arka planlar
-├── entities.py    # oyuncu, platformlar, yıldızlar, martılar, parçacıklar
-├── audio.py       # prosedürel ses efektleri (harici dosya yok)
-├── settings.py    # sabitler ve terminale aşama logu yardımcısı
+---
+
+## Visual & Audio Design
+
+- Warm summer sky gradients, glowing sun, and drifting soft clouds.
+- Character dressed in t-shirt, shorts, red cap, and sunglasses.
+- Sun-warmed stone/rooftop ledges with floating pollen motes and seagulls.
+- Multi-layer procedural parallax skylines tailored to each city.
+- **100% procedural sound effects** (`audio.py`) for jumps, combos, stars, trampolines, city transitions, and game over — no external audio assets required.
+
+---
+
+## File Structure
+
+```text
+summer-jump-idle/
+├── main.py        # Game loop, camera, HUD, region/combo logic, CLI entry point
+├── regions.py     # 5 city palettes & procedural parallax skylines
+├── entities.py    # Player, platforms, medallions, seagulls, particles
+├── audio.py       # Procedural sound synthesizer (zero external audio files)
+├── settings.py    # Constants & terminal stage-logging helper
 └── README.md
 ```
 
-## Terminal aşama bildirimleri
+---
 
-Oyun çalışırken ana terminale `[ASAMA]` etiketli satırlar basılır:
+## Terminal Stage Logs
 
-- oyun başlangıcı ve kontrol bilgisi,
-- her bölge geçişi (`Basamak 25: yeni bolge -> San Francisco ...`),
-- duraklatma/devam,
-- oyun sonu özeti (skor, en iyi, basamak, bölge),
-- `--smoke` modunda doğrulama adımları.
+During play, the console logs `[ASAMA]` status lines covering startup controls, city transitions (`Basamak 25: yeni bolge -> San Francisco ...`), pause/resume events, game-over summaries (score, best score, max step, region), and `--smoke` self-check milestones.
